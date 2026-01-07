@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html style="height:100%">
+
+<head>
+    <title>Halibut Analysis</title>
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+        }
+
+        .grid-container {
+        display: grid;
+        grid-template-columns: 30% 5% 45%;
+        }
+    </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body style="background: #072936; background: linear-gradient(166deg, rgb(4, 28, 37) 0%, rgb(13, 66, 35) 100%, rgb(117, 106, 12) 100%);">
+    <link rel="stylesheet" href="{{ url_for('static', filename='overlay.css') }}">
+    <div id="loading-overlay" class="loading-overlay">
+    Processing... Please wait
+    </div>
+    <div style="
+        height:50px;
+        background: #0f4f69;
+        background: linear-gradient(90deg,rgba(15, 79, 105, 1) 0%, rgba(87, 199, 133, 1) 89%, rgba(237, 221, 83, 1) 100%);
+        -webkit-clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+        clip-path: polygon(0 0,90% 0,87% 100%,0% 100%);
+    ">
+    <h1 style="padding-left: 16px;">Halibut</h1>
+    </div>
+<!-- Column divider -->
+<div class="grid-container" style="height: 90%">
+    <!-- Files column -->
+    <div style="width: 100%">
+        <h2>Context Files</h2>
+        <div style="background-color:#242e41; height: 70%; width: 100% ; overflow-y: auto; padding: 10px;">
+        <ul id="context-file-list">
+            <!-- Uploaded files will be listed here -->
+        </ul>
+        </div>
+        <div style="display:flex; justify-content: center; gap:10px ;width: 100%; padding-top: 10px;">
+        <button type="button" id="file-submit" class="file-submit" >Upload</button>
+        <button type="button" id="file-refresh" class="file-refresh" >Refresh</button>
+        <select id="time-select" class="time-select">
+            <option value="30">Last 30 Days</option>
+            <option value="60">Last 60 Days</option>
+            <option value="120">Last 120 Days</option>
+            <option value="365">Last 365 Days</option>
+        </select>
+        </div>
+    </div>
+
+    <script src="static/files.js"></script>
+
+    <!--Spacer column-->
+    <div></div>
+
+    <!-- Chat column -->
+    <div style="background-color:#242e41; height: 100%; padding: 10px">
+        <link rel="stylesheet" href="{{ url_for('static', filename='chat.css') }}">
+        <div class="chat-container">
+            <div id="chat-box" class="chat-box">
+                <!-- Messages appear here -->
+            </div>
+
+            <form id="chat-form" class="chat-form">
+                <input type="text" id="chat-input" placeholder="Type a message..." autocomplete="off" required>
+                <button type="submit" id="chat-submit" class="chat-submit">Send</button>
+            </form>
+        </div>
+
+        <script src="static/chat.js"></script>
+    </div>
+</div>
+</body>
+</html>

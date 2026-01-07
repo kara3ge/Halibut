@@ -1,0 +1,66 @@
+.chat-container {
+    width : 70vh;
+    height: 80vh;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: #fff;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.chat-box {
+    flex: 1;
+    padding: 10px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.chat-message {
+    padding: 8px 12px;
+    border-radius: 12px;
+    max-width: 80%;
+    word-wrap: break-word;
+}
+
+.chat-message.user {
+    background-color: #0066ff;
+    color: white;
+    align-self: flex-end;
+}
+
+.chat-message.bot {
+    background-color: #e0e0e0;
+    color: #111;
+    align-self: flex-start;
+}
+
+.chat-form {
+    display: flex;
+    border-top: 1px solid #ccc;
+}
+
+.chat-form input {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    outline: none;
+    font-size: 1rem;
+}
+
+.chat-form button {
+    padding: 0 16px;
+    border: none;
+    background-color: #0066ff;
+    color: white;
+    cursor: pointer;
+}
+.chat-form button:disabled {
+  background-color: #1b3357;    /* different color */
+  color: #797979;               /* optional text color */
+  cursor: not-allowed;       /* shows a disabled cursor */
+  opacity: 0.7;              /* optional fade effect */
+}

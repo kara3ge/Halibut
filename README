@@ -1,0 +1,21 @@
+# Halibut
+An AI powered database managment Flask application. Allows for tubular .csv files to be uploaded, stored and searched via AI summary and RAG.  
+
+## Installation
+numpy>=2.2.4
+flask>=3.1.2
+
+## Usage
+Update the host and endpoint ips for config.py.
+Run halibut [\-flush] 
+    -flush  :Trigger option to wipe \data when running.  
+
+Models and prompts can be tweaked in config.py to improve situational performance.
+
+## Issues
+- Recent days and embed precision is not integrated to flask
+- No validation of file uploads, may throw errors
+- Embeds may save empty or error strings if model is unreachable
+- File uploads is linear, but acts asynch.
+
+
